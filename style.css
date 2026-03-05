@@ -1,0 +1,1102 @@
+/* =========================
+   1. GLOBAL & BASE STYLES
+   ========================= */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #0a0a0c; color: #ffffff; overflow-x: hidden; cursor: default; }
+
+@keyframes fadeUp { 0% { opacity: 0; transform: translateY(40px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes glassShimmer { 0%, 30% { left: -150%; } 70%, 100% { left: 150%; } }
+@keyframes liquidPulse { 0%, 100% { box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.6), inset 0 -1px 2px rgba(0, 0, 0, 0.1); } 50% { box-shadow: 0 18px 50px 0 rgba(0, 0, 0, 0.35), inset 0 1px 4px rgba(255, 255, 255, 0.7), inset 0 -1px 2px rgba(0, 0, 0, 0.15); } }
+@keyframes playPulse { 0% { box-shadow: 0 0 0 0 rgba(217, 37, 52, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(217, 37, 52, 0); } 100% { box-shadow: 0 0 0 0 rgba(217, 37, 52, 0); } }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+
+/* =========================
+   2. LIQUID GLASS HEADER
+   ========================= */
+.liquid-glass-nav { position: fixed; top: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 20px 5%; z-index: 100; border-radius: 0; background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.02) 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.6), inset 0 -1px 2px rgba(0, 0, 0, 0.1); transition: all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1); overflow: hidden; animation: liquidPulse 6s ease-in-out infinite; }
+.liquid-glass-nav::after { content: ''; position: absolute; top: 0; left: -150%; width: 50%; height: 100%; background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%); transform: skewX(-25deg); animation: glassShimmer 7s infinite cubic-bezier(0.4, 0, 0.2, 1); z-index: 1; pointer-events: none; }
+.liquid-glass-nav.scrolled { top: 20px; width: 90%; max-width: 1200px; border-radius: 50px; padding: 10px 30px; border: 1px solid rgba(255, 255, 255, 0.15); background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.05) 100%); box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.8), inset 0 -1px 2px rgba(0, 0, 0, 0.2); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); animation-play-state: paused; }
+
+.logo { color: #ffffff; font-size: 1.4rem; font-weight: 700; text-decoration: none; text-shadow: 0 2px 4px rgba(0,0,0,0.2); position: relative; z-index: 2; }
+.nav-links { list-style: none; display: flex; gap: 8px; position: relative; z-index: 2; }
+.nav-links li a { color: #ffffff; text-decoration: none; font-weight: 500; padding: 10px 20px; border-radius: 30px; transition: all 0.3s ease; font-size: 0.85rem; /* Made the text smaller */ padding: 8px 15px; /* Reduced padding inside the links */ white-space: nowrap; /* Forces the text to NEVER break into two lines */}
+.nav-links li a:hover { background: rgba(255, 255, 255, 0.2); box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1); }
+.nav-links li a.active-link { background: rgba(255, 255, 255, 0.25); box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4); font-weight: 600; }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; position: relative; z-index: 2; }
+.hamburger .bar { width: 25px; height: 3px; background-color: #ffffff; border-radius: 3px; transition: all 0.3s ease; }
+
+/* =========================
+   3. HERO SECTION
+   ========================= */
+.hero-section { position: relative; height: 100vh; width: 100%; display: flex; justify-content: center; align-items: center; overflow: hidden; }
+.hero-video { position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; transform: translateX(-50%) translateY(-50%); z-index: -2; object-fit: cover; }
+.video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 12, 0.65); z-index: -1; }
+.hero-content { text-align: center; z-index: 1; padding: 0 20px; max-width: 800px; margin-top: 60px; }
+.church-name { font-size: 4.5rem; font-weight: 800; margin-bottom: 10px; letter-spacing: 2px; text-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); opacity: 0; animation: fadeUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+.tagline { font-size: 1.3rem; font-weight: 300; margin-bottom: 40px; color: #e0e0e0; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5); opacity: 0; animation: fadeUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.3s forwards; }
+
+/* =========================
+   SHARED LAYOUT & UTILS
+   ========================= */
+.about-section, .story-section, .channel-section, .sermons-section, .music-section, .hjc-section, .giving-section { padding: 100px 5% 120px; background-color: #0a0a0c; position: relative; border-top: 1px solid rgba(255, 255, 255, 0.05); z-index: 1; }
+.about-content, .story-content, .channel-content, .sermons-content, .music-content, .hjc-content { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; align-items: center; }
+
+.section-title { font-size: 3.5rem; font-weight: 700; margin-bottom: 15px; color: #ffffff; }
+.about-subtitle, .channel-subtitle, .sermons-subtitle, .music-subtitle, .hjc-subtitle, .giving-subtitle { 
+    font-size: 1.2rem; 
+    font-weight: 300; 
+    color: #d0d0d0; 
+    max-width: 600px; 
+    margin: 0 auto 25px auto; 
+    line-height: 1.6;
+    text-align: center;
+}
+.about-text, .story-text, .channel-text, .sermons-text, .music-text, .hjc-text { color: #cccccc; font-size: 1.1rem; line-height: 1.8; }
+.about-text p, .story-text p { margin-bottom: 25px; }
+
+.decorative-line { height: 4px; border: none; border-radius: 2px; background: linear-gradient(135deg, #d92534, #f2a900, #005ca9); box-shadow: 0 2px 10px rgba(242, 169, 0, 0.3); }
+.purple-line { background: linear-gradient(135deg, #a4508b, #5f0a87); box-shadow: 0 2px 10px rgba(95, 10, 135, 0.3); }
+.music-line { background: linear-gradient(135deg, #5b86e5, #36d1dc); box-shadow: 0 2px 10px rgba(54, 209, 220, 0.3); }
+.orange-line { background: linear-gradient(135deg, #ff9966, #ff5e62); box-shadow: 0 2px 10px rgba(255, 94, 98, 0.3); }
+.center-line { width: 80px; margin: 0 auto; }
+.left-line { width: 80px; margin: 0 0 25px 0; }
+
+/* =========================
+   SECTIONS & COMPONENTS
+   ========================= */
+.about-header { text-align: center; position: relative; z-index: 1; margin-bottom: 60px; }
+.about-section { background-image: radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)), radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), rgba(0,0,0,0)), radial-gradient(2px 2px at 50px 160px, rgba(255,255,255,0.6), rgba(0,0,0,0)), radial-gradient(2px 2px at 90px 40px, rgba(255,255,255,0.9), rgba(0,0,0,0)); background-repeat: repeat; background-size: 200px 200px; }
+.about-section::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, transparent 0%, #0a0a0c 100%); pointer-events: none; }
+.link-btn-container { margin-top: 40px; }
+.about-sidebar, .story-sidebar, .channel-video-container, .sermons-image-container, .music-image-container, .hjc-video-container { display: flex; justify-content: center; align-self: center; width: 100%; }
+
+.channel-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('channels-bg.jpg') no-repeat center center/cover; opacity: 0.25; mix-blend-mode: overlay; pointer-events: none; z-index: 0; }
+.video-card { padding: 0; max-width: 600px; aspect-ratio: 16 / 9; cursor: pointer; border-radius: 20px; display: flex; justify-content: center; align-items: center; }
+.video-card .zoom-img { height: 100%; width: 100%; }
+.play-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.2); transition: background 0.4s ease; }
+.video-card:hover .play-overlay { background: rgba(0,0,0,0.4); }
+.play-btn-glass { width: 80px; height: 80px; border-radius: 50%; background: rgba(217, 37, 52, 0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); box-shadow: 0 10px 30px rgba(217, 37, 52, 0.5), inset 0 2px 4px rgba(255,255,255,0.5); display: flex; justify-content: center; align-items: center; animation: playPulse 2s infinite; transition: transform 0.3s ease; }
+.play-btn-glass::after { content: ''; margin-left: 6px; border-left: 22px solid #ffffff; border-top: 14px solid transparent; border-bottom: 14px solid transparent; }
+.video-card:hover .play-btn-glass { transform: scale(1.1); }
+
+.sermons-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('sermon-bg.jpg') no-repeat center center/cover; opacity: 0.3; mix-blend-mode: color-dodge; pointer-events: none; z-index: 0; filter: sepia(30%) hue-rotate(220deg) saturate(150%); }
+.app-store-container { display: flex; flex-direction: column; gap: 10px; max-width: 200px; margin-top: 30px; }
+.store-btn { display: flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 12px; gap: 12px; background: rgba(0, 0, 0, 0.6); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.3s ease; width: 100%; }
+.store-btn:hover { background: rgba(0, 0, 0, 0.8); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); border-color: rgba(255, 255, 255, 0.4); }
+.store-text { font-size: 1rem; font-weight: 600; white-space: nowrap; }
+.phone-mockup { width: 300px; height: 600px; border-radius: 40px; border: 8px solid #1a1a1c; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); overflow: hidden; position: relative; background: #000; }
+.app-screen { width: 100%; height: 100%; object-fit: cover; }
+.floating { animation: float 6s ease-in-out infinite; } 
+
+.music-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('music-bg.jpg') no-repeat center center/cover; opacity: 0.3; mix-blend-mode: multiply; pointer-events: none; z-index: 0; filter: brightness(0.8) contrast(1.2); }
+.music-logo-circle { width: 80px; height: 80px; border-radius: 50%; background: #ffffff; color: #000; display: flex; justify-content: center; align-items: center; font-weight: 900; font-size: 1.5rem; letter-spacing: -1px; margin-bottom: 20px; box-shadow: 0 0 20px rgba(255, 255, 255, 0.3); }
+.platform-buttons { display: flex; gap: 15px; margin-top: 30px; flex-wrap: wrap; }
+.platform-btn { display: flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.3s ease; }
+.platform-btn span { font-weight: 600; font-size: 0.9rem; }
+.music-hero-img { width: 100%; height: 400px; object-fit: cover; border-radius: 20px; }
+.music-overlay-text { position: absolute; bottom: 20px; right: 20px; font-family: 'Courier New', monospace; font-weight: 700; color: rgba(255, 255, 255, 0.7); font-size: 1rem; letter-spacing: 1px; }
+
+.hjc-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('hjc-bg.jpg') no-repeat center center/cover; opacity: 0.25; mix-blend-mode: luminosity; pointer-events: none; z-index: 0; }
+.hjc-video-container { max-width: 100%; }
+
+.giving-section { text-align: center; background: radial-gradient(circle at center, #1a1a1e 0%, #0a0a0c 70%); }
+.giving-content { display: flex; justify-content: center; align-items: center; max-width: 800px; margin: 0 auto; }
+.giving-text { max-width: 600px; }
+.giving-subtitle { margin-bottom: 40px; color: #d0d0d0; }
+
+.glass-card { background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.3); border-radius: 30px; padding: 30px; text-align: center; position: relative; overflow: hidden; width: 100%; max-width: 420px; }
+.static-img, .portrait-container { border-radius: 20px; margin-bottom: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.5); }
+.static-img { width: 100%; object-fit: cover; }
+.portrait-container { overflow: hidden; background-color: rgba(255, 255, 255, 0.02); }
+.zoom-img { width: 100%; display: block; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.portrait-container:hover .zoom-img, .video-card:hover .zoom-img { transform: scale(1.08); } 
+
+.bishop-name { font-size: 1.6rem; font-weight: 700; margin-bottom: 5px; color: #ffffff; }
+.bishop-position { font-size: 1rem; color: #a0a0a0; margin-bottom: 30px; }
+.locate-btn { display: block; width: 100%; padding: 12px 20px; font-size: 1rem; }
+
+.reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.reveal.active { opacity: 1; transform: translateY(0); }
+.about-sidebar.reveal, .story-sidebar.reveal, .channel-video-container.reveal, .sermons-image-container.reveal, .music-image-container.reveal, .hjc-video-container.reveal { transition-delay: 0.2s; }
+
+.hero-buttons { display: flex; gap: 20px; justify-content: center; opacity: 0; animation: fadeUp 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.6s forwards; }
+.glass-btn { text-decoration: none; color: #ffffff; font-size: 1.1rem; font-weight: 600; padding: 15px 40px; border-radius: 50px; transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.15); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255, 255, 255, 0.5), inset 0 -1px 2px rgba(0, 0, 0, 0.15); position: relative; overflow: hidden; display: inline-block; }
+.glass-btn::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(217, 37, 52, 0.25), rgba(242, 169, 0, 0.2), rgba(0, 92, 169, 0.25)); opacity: 0; transition: opacity 0.4s ease; z-index: -1; }
+.glass-btn::after { content: ''; position: absolute; top: 0; left: -150%; width: 50%; height: 100%; background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 50%, rgba(255, 255, 255, 0) 100%); transform: skewX(-25deg); animation: glassShimmer 8s infinite cubic-bezier(0.4, 0, 0.2, 1); animation-delay: 2s; z-index: 1; pointer-events: none; }
+.glass-btn:hover { transform: translateY(-4px); border-color: rgba(255, 255, 255, 0.3); box-shadow: 0 0 20px rgba(255, 255, 255, 0.4), inset 0 1px 2px rgba(255, 255, 255, 0.8), inset 0 -1px 2px rgba(0, 0, 0, 0.2); }
+.glass-btn:hover::before { opacity: 1; }
+.glass-btn span { position: relative; z-index: 2; }
+
+.apple-btn:hover { box-shadow: 0 0 25px rgba(250, 35, 59, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.5); border-color: rgba(250, 35, 59, 0.5); }
+.spotify-btn:hover { box-shadow: 0 0 25px rgba(30, 215, 96, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.5); border-color: rgba(30, 215, 96, 0.5); }
+.deezer-btn:hover { box-shadow: 0 0 25px rgba(162, 56, 255, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.5); border-color: rgba(162, 56, 255, 0.5); }
+
+/* =========================
+   VIDEO LIGHTBOX MODAL
+   ========================= */
+.video-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 12, 0.95); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); z-index: 9999; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+.video-modal.active { opacity: 1; pointer-events: auto; }
+.modal-content { width: 90%; max-width: 1000px; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8); border: 1px solid rgba(255, 255, 255, 0.1); background: #000; position: relative; transform: scale(0.9); transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.video-modal.active .modal-content { transform: scale(1); }
+.modal-close { position: absolute; top: 30px; right: 40px; color: #ffffff; font-size: 45px; font-weight: 300; cursor: pointer; transition: color 0.3s ease, transform 0.3s ease; z-index: 10000; }
+.modal-close:hover { color: #d92534; transform: rotate(90deg); }
+
+/* =========================
+   FOOTER SECTION
+   ========================= */
+.footer-section { background-color: #050506; padding: 80px 5% 30px; border-top: 1px solid rgba(255, 255, 255, 0.05); position: relative; z-index: 10; }
+.footer-content { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; max-width: 1200px; margin: 0 auto 60px; }
+.footer-col h4 { color: #ffffff; font-size: 1.1rem; margin-bottom: 20px; font-weight: 600; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 12px; }
+.footer-col ul li a { color: #a0a0a0; text-decoration: none; font-size: 0.95rem; transition: color 0.3s ease; }
+.footer-col ul li a:hover { color: #ffffff; }
+.brand-col p { color: #a0a0a0; font-size: 0.95rem; line-height: 1.6; margin: 20px 0; max-width: 300px; }
+.footer-contact-info { color: #a0a0a0; margin-top: 10px; }
+.footer-socials { display: flex; gap: 10px; }
+.glass-icon { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); display: flex; justify-content: center; align-items: center; color: #ffffff; text-decoration: none; transition: all 0.3s ease; }
+.glass-icon:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1); }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+.footer-bottom p { color: #555; font-size: 0.9rem; }
+.back-to-top { padding: 8px 20px; font-size: 0.85rem; color: #fff; border-radius: 20px; }
+
+@media (max-width: 900px) { .footer-content { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .footer-content { grid-template-columns: 1fr; gap: 40px; } .footer-bottom { flex-direction: column; gap: 20px; } }
+
+/* =========================
+   MOUSE SPOTLIGHT EFFECT
+   ========================= */
+.cursor-glow {
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(29, 78, 216, 0.15), transparent 70%);
+    position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999; /* Moved to front */
+    transition: width 0.3s, height 0.3s;
+    mix-blend-mode: screen; 
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS FIX
+   ========================= */
+@media (max-width: 850px) {
+    .liquid-glass-nav { 
+        overflow: visible; 
+    }
+    
+    .liquid-glass-nav::after { 
+        display: none; 
+    }
+    
+    .hamburger { 
+        display: flex; 
+    }
+
+    .nav-links {
+        position: absolute; 
+        top: 80px; 
+        right: 0; 
+        flex-direction: column; 
+        width: 250px; 
+        gap: 0;
+        background: rgba(0, 0, 0, 0.9); /* Darker background */
+        backdrop-filter: blur(30px);     /* Stronger blur */
+        -webkit-backdrop-filter: blur(30px);
+        border: 1px solid rgba(255, 255, 255, 0.2); 
+        border-radius: 20px; 
+        padding: 15px 0;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2); 
+        opacity: 0; 
+        transform: translateY(-20px); 
+        pointer-events: none; 
+        transition: all 0.4s ease;
+        z-index: 1000;
+    }
+
+    .nav-links.active { 
+        opacity: 1; 
+        transform: translateY(0); 
+        pointer-events: auto; 
+    }
+
+    .nav-links li { width: 100%; text-align: center; }
+    .nav-links li a { display: block; padding: 15px; border-radius: 0; }
+    .nav-links li a:hover { background: rgba(255, 255, 255, 0.1); border-radius: 10px; margin: 0 10px; }
+    
+    .about-content, .story-content, .channel-content, .sermons-content, .music-content, .hjc-content { grid-template-columns: 1fr; gap: 40px; }
+    
+    /* REMOVED order: -1 so cards appear BELOW text */
+    .about-sidebar, .story-sidebar, .channel-video-container, .hjc-video-container { 
+        max-width: 400px; 
+        margin: 0 auto; 
+    }
+    
+    .channel-video-container, .hjc-video-container { max-width: 100%; } 
+    
+    .sermons-image-container, .music-image-container { 
+        max-width: 300px; 
+        margin: 0 auto; 
+    }
+    
+    .app-store-container, .platform-buttons { align-items: center; justify-content: center; width: 100%; max-width: 100%; }
+}
+
+
+/* =========================================
+   JESUS PAGE STYLES (Add to bottom of style.css)
+   ========================================= */
+
+/* 1. Jesus Hero Background */
+.jesus-hero {
+    /* Peaceful, ethereal background (Clouds/Light) */
+    background: url('https://images.unsplash.com/photo-1507643179171-6b90b4f2949c?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+}
+.hero-bg-overlay {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(10, 10, 12, 0.7); /* Dark overlay for text readability */
+    z-index: -1;
+}
+
+/* 2. Content Layout */
+.content-section {
+    padding: 100px 5%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.text-block {
+    margin-bottom: 80px;
+}
+.text-block p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #e0e0e0;
+    margin-bottom: 20px;
+}
+.text-block strong {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* 3. Prayer Card Section */
+.prayer-section {
+    padding: 80px 5%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+.prayer-bg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at center, rgba(91, 134, 229, 0.15), transparent 70%);
+    pointer-events: none;
+}
+.prayer-card {
+    max-width: 800px;
+    padding: 60px 40px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 40px rgba(91, 134, 229, 0.2); /* Soft blue glow */
+}
+.prayer-icon {
+    font-size: 3rem;
+    color: #5b86e5; /* Music line blue color */
+    margin-bottom: 20px;
+}
+.prayer-card h3 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+.prayer-text {
+    font-size: 1.4rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #ffffff;
+}
+
+/* 4. Decision Form Section */
+.decision-section {
+    padding: 100px 5%;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+.decision-subtitle {
+    color: #a0a0a0;
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+}
+.center-text { text-align: center; }
+
+/* Glass Form Inputs */
+.glass-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.input-group {
+    display: flex;
+    gap: 20px;
+}
+.glass-input {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: #ffffff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+.glass-input::placeholder {
+    color: #888;
+}
+.glass-input:focus {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+.submit-btn {
+    margin-top: 20px;
+    width: 100%;
+    justify-content: center;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Mobile Adjustments for Jesus Page */
+@media (max-width: 768px) {
+    .input-group {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .prayer-card {
+        padding: 40px 20px;
+    }
+    .prayer-text {
+        font-size: 1.1rem;
+    }
+}
+
+/* =========================
+   FORM SUCCESS MESSAGE
+   ========================= */
+.success-message {
+    text-align: center;
+    animation: fadeUp 0.5s ease forwards;
+    padding: 20px;
+}
+
+.success-icon {
+    font-size: 4rem;
+    color: #4ade80; /* Bright Green */
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 15px rgba(74, 222, 128, 0.4));
+}
+
+.success-message h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.success-message p {
+    font-size: 1.1rem;
+    color: #d0d0d0;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+/* Transition for the form fading out */
+.glass-form {
+    transition: opacity 0.3s ease;
+}
+
+
+/* =========================================
+   EVENTS / WEEKLY SCHEDULE STYLES
+   ========================================= */
+
+/* 1. Schedule Hero Background */
+.events-hero {
+    background: url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+}
+
+/* 2. Schedule Layout */
+.schedule-section {
+    padding: 100px 5%;
+    position: relative;
+    /* Subtle warm glow background */
+    background: radial-gradient(circle at 50% 20%, rgba(255, 153, 102, 0.05), transparent 70%);
+}
+
+.schedule-container {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+/* 3. Day Card Styling */
+.day-card {
+    padding: 40px;
+    border-left: 4px solid #ff9966; /* Orange accent line on the left */
+    text-align: left; /* Override center align from generic glass-card */
+}
+
+.day-header {
+    margin-bottom: 30px;
+}
+
+.day-name {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+/* 4. Services List */
+.services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.service-item {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.service-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+/* Time Box */
+.service-time {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    height: 90px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.service-time .time {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ff9966;
+}
+
+.service-time .ampm {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #a0a0a0;
+}
+
+/* Service Info */
+.service-info {
+    flex-grow: 1;
+}
+
+.service-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 5px;
+}
+
+.service-desc {
+    font-size: 1rem;
+    color: #a0a0a0;
+    font-weight: 300;
+}
+
+.service-desc i {
+    margin-right: 8px;
+    color: #ff9966;
+}
+
+/* Mobile Adjustments for Schedule */
+@media (max-width: 600px) {
+    .day-card {
+        padding: 25px;
+    }
+    
+    .service-item {
+        flex-direction: row; /* Keep row, but maybe smaller gaps */
+        gap: 20px;
+    }
+
+    .service-time {
+        min-width: 70px;
+        height: 70px;
+    }
+
+    .service-time .time {
+        font-size: 1.4rem;
+    }
+
+    .service-title {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* =========================================
+   GET INVOLVED PAGE STYLES
+   ========================================= */
+
+/* 1. Hero Background */
+.involved-hero {
+    /* Image of people serving/teamwork */
+    background: url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+}
+
+/* 2. Content Centering Utility */
+.text-center { text-align: center; }
+.section-desc {
+    font-size: 1.15rem;
+    color: #d0d0d0;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+/* =========================================
+   GET INVOLVED - CINEMATIC SHOWCASE
+   ========================================= */
+
+.ministries-section {
+    padding: 50px 5% 100px;
+}
+
+.ministries-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ministry-showcase {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+    margin-bottom: 120px;
+}
+
+/* Alternate row direction automatically */
+.ministry-showcase:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* --- TEXT CARD SIDE --- */
+.showcase-text {
+    flex: 1;
+    padding: 50px 40px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.ministry-badge {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* Badge Colors */
+.pink-badge { background: linear-gradient(135deg, #ff4b91, #ff0844); }
+.blue-badge { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+.orange-badge { background: linear-gradient(135deg, #f6d365, #fda085); }
+
+.showcase-text h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 5px;
+    line-height: 1.2;
+}
+
+.ministry-subtitle {
+    font-size: 1.1rem;
+    color: #d0d0d0;
+    font-weight: 400;
+    margin-bottom: 25px;
+}
+
+.showcase-text p {
+    font-size: 1.05rem;
+    color: #a0a0a0;
+    line-height: 1.7;
+    margin-bottom: 35px;
+}
+
+.small-btn {
+    padding: 10px 25px;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+.small-btn i { font-size: 0.8rem; }
+
+/* --- CINEMATIC GALLERY SIDE --- */
+.showcase-gallery {
+    flex: 1.2; 
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 220px 220px;
+    gap: 15px;
+    width: 100%;
+}
+
+/* Structure modifiers */
+.left-tall .item-main { grid-row: span 2; }
+.right-tall .item-main { grid-row: span 2; grid-column: 2; }
+
+.gallery-item {
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #1a1a1c;
+    /* Forces the container to clip properly during animation */
+    transform: translateZ(0); 
+}
+
+/* THE DOPE TWIST: Bulletproof Cinematic Pan Animation */
+.gallery-item img {
+    display: block; /* Fixes inline image spacing issues */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+    /* Shorthand: name duration timing-function delay iteration direction */
+    animation: cinematicPan 18s ease-in-out infinite alternate;
+    will-change: transform; /* Hardware acceleration for smooth panning */
+}
+
+/* Stagger animations so they move independently */
+.showcase-gallery .gallery-item:nth-child(1) img { animation-delay: 0s; }
+.showcase-gallery .gallery-item:nth-child(2) img { animation-delay: -6s; }
+.showcase-gallery .gallery-item:nth-child(3) img { animation-delay: -12s; }
+
+/* Multi-step keyframes for a slow, drifting camera feel */
+@keyframes cinematicPan {
+    0% { 
+        transform: scale(1) translate(0px, 0px); 
+    }
+    50% { 
+        transform: scale(1.1) translate(-2%, 2%); 
+    }
+    100% { 
+        transform: scale(1.15) translate(2%, -2%); 
+    }
+}
+
+
+
+/* =========================
+   MOBILE RESPONSIVE FIXES
+   ========================= */
+@media (max-width: 900px) {
+    /* Stack elements on mobile */
+    .ministry-showcase, 
+    .ministry-showcase:nth-child(even) {
+        flex-direction: column;
+        gap: 30px;
+        margin-bottom: 80px;
+    }
+    
+    .showcase-gallery {
+        grid-template-rows: 150px 150px; /* Smaller images on mobile */
+        order: 2; /* Forces gallery below text */
+    }
+    
+    .showcase-text {
+        order: 1; /* Forces text above gallery */
+        padding: 40px 25px;
+    }
+}
+
+@media (max-width: 500px) {
+    .showcase-gallery {
+        grid-template-rows: 120px 120px;
+    }
+    .showcase-text h3 {
+        font-size: 1.8rem;
+    }
+}
+
+/* 4. Volunteer Form Section */
+.volunteer-section {
+    padding: 100px 5%;
+    background: radial-gradient(circle at center, #1a1a1e 0%, #0a0a0c 70%);
+}
+
+.volunteer-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.volunteer-subtitle {
+    margin-bottom: 40px;
+    color: #d0d0d0;
+}
+
+/* Glass Select Dropdown Styling */
+.glass-select {
+    cursor: pointer;
+    appearance: none; /* Removes default arrow */
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 12px;
+}
+
+.glass-select option {
+    background-color: #1a1a1c; /* Dark background for options so they are readable */
+    color: #ffffff;
+    padding: 10px;
+}
+
+
+/* =========================================
+   CONNECT PAGE STYLES
+   ========================================= */
+
+/* 1. Hero Background */
+.connect-hero {
+    /* Warm, welcoming people interacting */
+    background: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+}
+
+/* 2. Contact Cards Grid */
+.contact-info-section {
+    padding: 80px 5% 40px;
+    position: relative;
+    margin-top: -60px; /* Pulls cards slightly up over the hero section */
+    z-index: 10;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-card {
+    padding: 40px 30px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.contact-card h3 {
+    font-size: 1.4rem;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.contact-card p {
+    color: #a0a0a0;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.contact-link {
+    color: #ff9966; /* Accent color */
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition: color 0.3s ease;
+}
+.contact-link:hover {
+    color: #ffffff;
+}
+
+/* 3. Message Section Layout */
+.message-section {
+    padding: 60px 5% 120px;
+    background: radial-gradient(circle at right center, rgba(162, 56, 255, 0.05), transparent 60%);
+}
+
+.message-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.message-text p {
+    color: #cccccc;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* Utility margins */
+.mt-4 { margin-top: 2rem; }
+.mb-2 { margin-bottom: 1rem; color: #fff; font-weight: 600;}
+
+/* Glass Textarea specific */
+.glass-textarea {
+    resize: vertical;
+    min-height: 150px;
+    font-family: inherit;
+}
+
+/* Mobile Adjustments for Connect Page */
+@media (max-width: 900px) {
+    .message-layout {
+        grid-template-columns: 1fr;
+    }
+    .contact-info-section {
+        margin-top: 0; /* Reset negative margin on mobile */
+    }
+}
+
+
+/* =========================================
+   LOCATION PAGE STYLES
+   ========================================= */
+
+/* 1. Hero Background */
+.location-hero {
+    /* A cinematic city shot or church building */
+    background: url('https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+}
+
+/* 2. Main Location Layout */
+.location-section {
+    padding: 100px 5%;
+    position: relative;
+    background: radial-gradient(circle at left center, rgba(54, 209, 220, 0.05), transparent 60%);
+}
+
+.location-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+}
+
+.location-details .section-title {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.info-block {
+    margin-bottom: 30px;
+}
+
+.info-block h3 {
+    font-size: 1.2rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.info-block h3 i {
+    color: #4facfe; /* Blue accent */
+}
+
+.info-block p {
+    color: #cccccc;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    padding-left: 30px; /* Aligns text under the icon */
+}
+
+.info-block p strong {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Map Card Styling */
+.location-map-container {
+    width: 100%;
+    height: 100%;
+    min-height: 400px;
+}
+
+.map-card {
+    padding: 10px; /* Very thin padding to act as a glass border */
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-card iframe {
+    border-radius: 20px;
+    filter: contrast(1.1) brightness(0.9); /* Makes the Google Map fit the dark theme slightly better */
+    transition: filter 0.3s ease;
+}
+
+.map-card:hover iframe {
+    filter: contrast(1) brightness(1); /* Lights up on hover */
+}
+
+/* 3. Other Branches Section */
+.branches-section {
+    padding: 50px 5% 100px;
+    background-color: #050506;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.branches-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.branches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.branch-card {
+    padding: 30px;
+    text-align: left;
+}
+
+.branch-card h4 {
+    font-size: 1.3rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.branch-card p {
+    color: #a0a0a0;
+    font-size: 1rem;
+}
+
+.branch-card p i {
+    color: #ff9966;
+    margin-right: 5px;
+}
+
+/* Mobile Adjustments for Location */
+@media (max-width: 900px) {
+    .location-layout {
+        grid-template-columns: 1fr;
+    }
+    
+    .location-map-container {
+        height: 400px;
+        order: -1; /* Puts map above text on mobile */
+    }
+    
+    .info-block p {
+        padding-left: 0;
+    }
+}
+
+
+/* =========================================
+   12. ADVANCED ANIMATIONS & EFFECTS
+   ========================================= */
+
+/* --- APP-LIKE PAGE TRANSITIONS --- */
+.page-transition {
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100vh;
+    background: rgba(10, 10, 12, 0.95); /* Deep dark background */
+    backdrop-filter: blur(25px); 
+    -webkit-backdrop-filter: blur(25px);
+    z-index: 100000; /* Stays above absolutely everything */
+    transform: translateY(100%); /* Starts off-screen at the bottom */
+    transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1);
+    pointer-events: none;
+}
+
+/* When clicking a link (Slides up) */
+.page-transition.active {
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* When a new page loads (Slides up and away) */
+.page-transition.fade-out {
+    transform: translateY(-100%);
+}
+
+
+/* --- PARALLAX FLOATING SHAPES --- */
+.parallax-shapes {
+    position: fixed; 
+    top: 0; left: 0; 
+    width: 100%; height: 100vh;
+    pointer-events: none; 
+    z-index: 0; /* Stays deep in the background */
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute; 
+    border-radius: 50%;
+    filter: blur(80px); /* Massive blur for the glass effect */
+    opacity: 0.25; /* Very subtle so it doesn't distract */
+}
+
+/* Position and color the 3 shapes */
+.shape-1 { width: 500px; height: 500px; background: #d92534; top: -10%; left: -100px; } /* Red */
+.shape-2 { width: 600px; height: 600px; background: #005ca9; top: 60%; right: -150px; } /* Blue */
+.shape-3 { width: 400px; height: 400px; background: #f2a900; top: 40%; left: 30%; } /* Yellow */
+
+
+/* --- ANIMATED COUNTER --- */
+.counter {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #ff9966; /* Orange accent */
+    text-shadow: 0 0 15px rgba(255, 153, 102, 0.5);
+    display: inline-block;
+    min-width: 45px;
+}

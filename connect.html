@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect | Fresh Fire Church</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="page-transition"></div>
+
+    <div class="parallax-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    
+    <div class="cursor-glow"></div>
+
+    <header class="liquid-glass-nav">
+        <a href="index.html" class="logo">Fresh Fire Church</a>
+        
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">Who Are We</a></li>
+            <li><a href="jesus.html">Jesus</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="https://www.daghewardmillsbooks.org/new/">Books</a></li>
+            <li><a href="get-involved.html">Get Involved</a></li>
+            <li><a href="locations.html">Locations</a></li>
+            <li><a href="connect.html" class="active-link">Connect</a></li>
+        </ul>
+
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+    </header>
+
+    <section class="hero-section connect-hero">
+        <div class="hero-bg-overlay"></div>
+        <div class="hero-content reveal">
+            <h1 class="church-name">Get In Touch</h1>
+            <p class="tagline">We would love to hear from you. Let's connect and grow together.</p>
+        </div>
+    </section>
+
+    <section class="contact-info-section">
+        <div class="contact-grid">
+            
+            <div class="glass-card contact-card reveal">
+                <div class="contact-icon orange-badge"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Our Location</h3>
+                <p>Fresh Fire Headquarters<br>East Legon, Accra<br>Ghana</p>
+                <a href="https://maps.google.com" target="_blank" class="contact-link">Get Directions <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <div class="glass-card contact-card reveal">
+                <div class="contact-icon blue-badge"><i class="fas fa-phone-alt"></i></div>
+                <h3>Call Us</h3>
+                <p>We are available to pray with you and answer your questions.</p>
+                <a href="tel:+233000000000" class="contact-link">+233 (0) 000 000 000</a>
+            </div>
+
+            <div class="glass-card contact-card reveal">
+                <div class="contact-icon pink-badge"><i class="fas fa-envelope"></i></div>
+                <h3>Email Us</h3>
+                <p>Send us your prayer requests, testimonies, or general inquiries.</p>
+                <a href="mailto:hello@freshfire.com" class="contact-link">hello@freshfire.com</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="message-section">
+        <div class="message-layout">
+            
+            <div class="message-text reveal">
+                <h2 class="section-title">Send a Message</h2>
+                <hr class="decorative-line left-line purple-line">
+                <p>Whether you have a question about our services, need prayer, or want to share a testimony of what God has done in your life, we are here for you.</p>
+                <p>Fill out the form, and a member of our pastoral team will get back to you as soon as possible.</p>
+                
+                <div class="social-connect mt-4">
+                    <h4 class="mb-2">Follow Us Online</h4>
+                    <div class="footer-socials">
+                        <a href="#" class="glass-icon"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="glass-icon"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="glass-icon"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="glass-icon"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="message-form-container reveal">
+                <form class="glass-form" id="contact-form">
+                    <div class="input-group">
+                        <input type="text" name="name" placeholder="Full Name" required class="glass-input">
+                    </div>
+                    <div class="input-group">
+                        <input type="email" name="email" placeholder="Email Address" required class="glass-input">
+                        <input type="tel" name="phone" placeholder="Phone Number" class="glass-input">
+                    </div>
+                    <div class="input-group">
+                        <select name="subject" class="glass-input glass-select" required>
+                            <option value="" disabled selected>Subject / Inquiry Type</option>
+                            <option value="General">General Inquiry</option>
+                            <option value="Prayer">Prayer Request</option>
+                            <option value="Testimony">Share a Testimony</option>
+                            <option value="Visit">Planning a Visit</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <textarea name="message" placeholder="Type your message here..." required class="glass-input glass-textarea"></textarea>
+                    </div>
+                    <button type="submit" class="glass-btn submit-btn">SEND MESSAGE</button>
+                </form>
+                
+                <div id="contact-success" class="success-message" style="display: none;">
+                    <div class="success-icon"><i class="fas fa-paper-plane"></i></div>
+                    <h2>Message Sent!</h2>
+                    <p>Thank you for reaching out. Our team has received your message and will get back to you shortly.</p>
+                    <button type="button" class="glass-btn" onclick="location.reload()">Send Another</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="footer-section">
+        <div class="footer-content">
+            <div class="footer-col brand-col">
+                <a href="#" class="logo footer-logo">Fresh Fire Church</a>
+                <p class="footer-desc">Igniting a passion for Christ in a vibrant generation.</p>
+                <div class="footer-socials">
+                    <a href="#" class="glass-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="glass-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="glass-icon"><i class="fab fa-youtube"></i></a>
+                    <a href="#" class="glass-icon"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="sermons.html">Sermons</a></li>
+                    <li><a href="music.html">Music</a></li>
+                    <li><a href="campaigns.html">Campaigns</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Connect</h4>
+                <ul>
+                    <li><a href="connect.html">Contact Us</a></li>
+                    <li><a href="locations.html">Locations</a></li>
+                    <li><a href="give.html">Give</a></li>
+                    <li><a href="get-involved.html">Volunteer</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Visit Us</h4>
+                <p>East Legon, Accra<br>Ghana</p>
+                <p class="footer-contact-info">info@freshfire.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Fresh Fire Church. All Rights Reserved.</p>
+            <a href="#" class="back-to-top glass-btn">↑ Top</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
